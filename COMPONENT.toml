@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-diff2patches"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "diff2patches-compatible .diff.gz patch extractor (devscripts)"
+upstream = []
+
+[contract]
+provides = ["diff2patches", "sigmaos-diff2patches"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "none"

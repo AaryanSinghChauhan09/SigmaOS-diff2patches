@@ -1,0 +1,32 @@
+[package]
+name = "sigmaos-diff2patches"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["SigmaOS Contributors"]
+description = "diff2patches-compatible .diff.gz patch extractor (devscripts)"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-diff2patches"
+license = "GPL-3.0-or-later"
+keywords = ["sigmaos", "os", "debian", "packaging"]
+categories = ["os"]
+publish = false
+
+[lib]
+name = "sigmaos_diff2patches"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "diff2patches"
+path = "src/main.rs"
+
+[dependencies]
+thiserror = "1.0"
+
+[dev-dependencies]
+pretty_assertions = "1.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
