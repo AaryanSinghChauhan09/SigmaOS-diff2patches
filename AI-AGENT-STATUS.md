@@ -11,13 +11,13 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~277 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** Port diff2patches from devscripts to Rust (2026-12-20)
+- **Last commit:** docs: add missing LICENSE/CONTRIBUTING/SECURITY/CHANGELOG fleet-standard files (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-diff2patches.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 1
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** **MISSING** `tools-sigmaos.sh`
 - **Provides:** diff2patches, sigmaos-diff2patches
