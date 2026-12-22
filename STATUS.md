@@ -5,7 +5,7 @@
   `diff2patches` (incl. DEB_PATCHES env/relative/canonicalization, corrupt
   gzip, missing control, all-debian diffs); `cargo test` green; clippy
   `-D warnings` clean; `cargo fmt` clean.
-- **Provides:** `diff2patches`, `sigmaos-diff2patches` (see COMPONENT.toml).
+- **Provides:** `diff2patches`, `sigmaos-diff2patches`
 - **Depends on:** system `zcat`, `lsdiff`, `filterdiff` (patchutils),
   optional `/usr/bin/dh_testdir`.
 - **Agent rules:** see AGENTS.md.
