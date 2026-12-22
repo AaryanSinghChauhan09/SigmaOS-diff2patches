@@ -6,7 +6,7 @@ diff2patches-compatible .diff.gz patch extractor (devscripts)
 
 SigmaOS-diff2patches is a SigmaOS component. **Language:** rust · **Tier:** 3 · **Stability:** beta
 
-**Provides:** `diff2patches` `sigmaos-diff2patches`
+**Provides:** `diff2patches`, `sigmaos-diff2patches`
 
 **Depends on:** (none)
 
