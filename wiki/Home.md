@@ -1,41 +1,66 @@
 # SigmaOS-diff2patches
 
-`SigmaOS-diff2patches` is a faithful Rust port of the `diff2patches`
-bash script from the Debian `devscripts` package: it extracts
-individual patches from a `.diff.gz` quilt patch archive.
+diff2patches-compatible .diff.gz patch extractor (devscripts)
 
-## What it does
+**Status:** Implemented · stability `beta` · rust · GPL-3.0-or-later
 
-`diff2patches [options] FILE.diff.gz` splits a compressed patch
-archive into per-patch files under `debian/patches/` (or `$DEB_PATCHES`
-when set).
+## Component Contract
 
-Supported surface:
+- **Provides:** `diff2patches`, `sigmaos-diff2patches`
+- **Depends on:** none declared
+- **Test evidence:** `cargo test`
+- **Next milestone:** none
 
-- **Archive scan** — delegates to `zcat`, `lsdiff`, and `filterdiff`
-  exactly like the reference script.
-- **Patch extraction** — `--strip` level and `-i` include-pattern
-  filtering passed through to `filterdiff`.
-- **Output layout** — extracts into `debian/patches/` when it is a
-  directory, else `debian/`; `$DEB_PATCHES` overrides the target.
-- **CLI** — `--help`, `--version` banners match devscripts 2.23.7.
-- **Diagnostics** — byte-identical stdout/stderr and exit codes,
-  including the `debian/control must exist` precondition error.
+## Overview
 
-## Build & test
+`diff2patches`-compatible extractor for Debian `.diff.gz` source-package
+patches, implemented in Rust as a SigmaOS component.
+
+## Behavior
+
+Byte-identical to the reference implementation:
+
+- `--help` / `--version` recognized only as the first argument
+- Requires `lsdiff` (patchutils) in `PATH`; missing → diagnostic, exit 1
+- Missing/unspecified `.diff.gz` → `Couldn't find ... aborting!`, exit 1
+- Requires `debian/control` (or a passing `/usr/bin/dh_testdir`)
+- `DEB_PATCHES` env var: valid directory → `readlink -f` canonicalized;
+  otherwise falls back to `debian/patches` (if a directory) or `debian/`
+- Extracts each non-`debian/` file via `zcat | lsdiff --strip 1 |
+  grep -v ^debian/`, then `zcat | filterdiff -i FILE -p1` into
+  `$DEB_PATCHES/<path with />___>.patch`
+- `for file in $FILES` IFS word-splitting quirks preserved
+- All-debian diffs → `<name> doesn't contain any patch outside debian/`,
+  exit 0; `set -e` aborts on `filterdiff` pipeline failure
+
+## Build & Test
 
 ```sh
 cargo build
 cargo test
-cargo clippy --all-targets -- -D warnings
+cargo clippy -- -D warnings
 cargo fmt --check
 ```
 
+## License
+
+GPL-3.0-or-later
+
+## What's next
+
+- Declared next milestone: none
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
-- [SigmaOS-dep3changelog](https://github.com/AaryanSinghChauhan09/SigmaOS-dep3changelog) —
-  sibling devscripts DEP3 header tool
-- [SigmaOS-dpkg-genbuilddeps](https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-genbuilddeps) —
-  sibling devscripts build-deps wrapper
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet
-  connector and registry
+- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
+- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+
+## Links
+
+- [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-diff2patches)
+- [README](../README.md) · [AGENTS](../AGENTS.md) · [COMPONENT.toml](../COMPONENT.toml)
+- [SigmaOS Fleet Registry](https://github.com/AaryanSinghChauhan09/SigmaOS)
+- [SigmaOS Documentation](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)

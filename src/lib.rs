@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! diff2patches-compatible .diff.gz patch extractor — a faithful port of
 //! the devscripts bash script. Delegates to `zcat`, `lsdiff`, and
 //! `filterdiff` exactly like the reference.
