@@ -1,6 +1,7 @@
 ## SigmaOS-diff2patches
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-diff2patches — Development Plan
 - [diff2patches_Wiki](diff2patches_Wiki.md) — SigmaOS-diff2patches Component Wiki
 
 ## Fleet
